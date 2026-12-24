@@ -1,0 +1,215 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{ff65e660-6c2f-4f4c-82d1-e675499bb27f}</ProjectGuid>
+    <RootNamespace>My2DAction</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>C:\Users\kazfy\source\repos\2DAction\2DAction\DxLib;$(ProjectDir);$(ProjectDir)Scenes;$(ProjectDir)Entities\Player;$(ProjectDir)Entities\Enemy;$(ProjectDir)System;$(ProjectDir)Stage;$(ProjectDir)Entities</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>"C:\Users\kazfy\source\repos\2DAction\2DAction\DxLib"</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>C:\Users\kazfy\source\repos\2DAction\2DAction\DxLib;$(ProjectDir);$(ProjectDir)Scenes;$(ProjectDir)Entities\Player;$(ProjectDir)Entities\Enemy;$(ProjectDir)System;$(ProjectDir)Stage;$(ProjectDir)Entities</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>"C:\Users\kazfy\source\repos\2DAction\2DAction\DxLib"</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>C:\Users\kazfy\source\repos\2DAction\2DAction\DxLib;$(ProjectDir);$(ProjectDir)Scenes;$(ProjectDir)Entities\Player;$(ProjectDir)Entities\Enemy;$(ProjectDir)System;$(ProjectDir)Stage;$(ProjectDir)Entities</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>"C:\Users\kazfy\source\repos\2DAction\2DAction\DxLib"</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>C:\Users\kazfy\source\repos\2DAction\2DAction\DxLib;$(ProjectDir);$(ProjectDir)Scenes;$(ProjectDir)Entities\Player;$(ProjectDir)Entities\Enemy;$(ProjectDir)System;$(ProjectDir)Stage;$(ProjectDir)Entities</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>"C:\Users\kazfy\source\repos\2DAction\2DAction\DxLib"</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\..\Downloads\DxLib_VC3_24f\DxLib_VC\プロジェクトに追加すべきファイル_VC用\DxCompileConfig.h" />
+    <ClInclude Include="..\..\..\..\Downloads\DxLib_VC3_24f\DxLib_VC\プロジェクトに追加すべきファイル_VC用\DxDataType.h" />
+    <ClInclude Include="..\..\..\..\Downloads\DxLib_VC3_24f\DxLib_VC\プロジェクトに追加すべきファイル_VC用\DxDataTypeWin.h" />
+    <ClInclude Include="..\..\..\..\Downloads\DxLib_VC3_24f\DxLib_VC\プロジェクトに追加すべきファイル_VC用\DxFunctionWin.h" />
+    <ClInclude Include="2DAction.h" />
+    <ClInclude Include="BossEnemy.h" />
+    <ClInclude Include="Camera.h" />
+    <ClInclude Include="CollisionManager.h" />
+    <ClInclude Include="Color.h" />
+    <ClInclude Include="Entities\Character.h" />
+    <ClInclude Include="Entities\Collision.h" />
+    <ClInclude Include="Entities\Enemy\Enemy.h" />
+    <ClInclude Include="Entities\Enemy\EnemyRenderer.h" />
+    <ClInclude Include="Entities\Enemy\EnemyState.h" />
+    <ClInclude Include="Entities\Player\AfterImageManager.h" />
+    <ClInclude Include="Entities\Player\ChainSystem.h" />
+    <ClInclude Include="Entities\Player\HitHistoryManager.h" />
+    <ClInclude Include="Entities\Player\Player.h" />
+    <ClInclude Include="Entities\Player\PlayerRenderer.h" />
+    <ClInclude Include="Entities\Player\PlayerState.h" />
+    <ClInclude Include="Entities\Player\PlayerUI.h" />
+    <ClInclude Include="framework.h" />
+    <ClInclude Include="Game.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="Scenes\IScene.h" />
+    <ClInclude Include="Scenes\PauseMenu.h" />
+    <ClInclude Include="Scenes\SceneClear.h" />
+    <ClInclude Include="Scenes\SceneGame.h" />
+    <ClInclude Include="Scenes\SceneGameOver.h" />
+    <ClInclude Include="Scenes\SceneManager.h" />
+    <ClInclude Include="Scenes\SceneTitle.h" />
+    <ClInclude Include="Stage\Background.h" />
+    <ClInclude Include="Stage\Stage.h" />
+    <ClInclude Include="System\GameConfig.h" />
+    <ClInclude Include="System\Input.h" />
+    <ClInclude Include="System\MathUtil.h" />
+    <ClInclude Include="System\SoundManager.h" />
+    <ClInclude Include="System\Vector2D.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="Terrain.h" />
+    <ClInclude Include="WaveManager.h" />
+    <ClInclude Include="プロジェクトに追加すべきファイル_VC用\DxLib.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="2DAction.cpp" />
+    <ClCompile Include="Entities\Collision.cpp" />
+    <ClCompile Include="Entities\Enemy\BossEnemy.cpp" />
+    <ClCompile Include="Entities\Enemy\Enemy.cpp" />
+    <ClCompile Include="Entities\Enemy\EnemyRenderer.cpp" />
+    <ClCompile Include="Entities\Player\AfterImageManager.cpp" />
+    <ClCompile Include="Entities\Player\Character.cpp" />
+    <ClCompile Include="Entities\Player\Player.cpp" />
+    <ClCompile Include="Entities\Player\PlayerRenderer.cpp" />
+    <ClCompile Include="Entities\Player\PlayerUI.cpp" />
+    <ClCompile Include="Scenes\PauseMenu.cpp" />
+    <ClCompile Include="Scenes\SceneClear.cpp" />
+    <ClCompile Include="Scenes\SceneGame.cpp" />
+    <ClCompile Include="Scenes\SceneGameOver.cpp" />
+    <ClCompile Include="Scenes\SceneManager.cpp" />
+    <ClCompile Include="Scenes\SceneTitle.cpp" />
+    <ClCompile Include="Scenes\WaveManager.cpp" />
+    <ClCompile Include="Stage\Background.cpp" />
+    <ClCompile Include="Stage\Stage.cpp" />
+    <ClCompile Include="System\Camera.cpp" />
+    <ClCompile Include="System\CollisionManager.cpp" />
+    <ClCompile Include="System\Game.cpp" />
+    <ClCompile Include="System\GameConfig.cpp" />
+    <ClCompile Include="System\Input.cpp" />
+    <ClCompile Include="System\SoundManager.cpp" />
+    <ClCompile Include="System\Vector2D.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="2DAction.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="2DAction.ico" />
+    <Image Include="small.ico" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

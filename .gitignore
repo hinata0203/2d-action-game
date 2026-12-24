@@ -1,0 +1,22 @@
+# Visual Studio が自動で作るもの
+.vs/
+x64/
+Debug/
+Release/
+*.user
+*.aps
+*.ipch
+*.VC.db
+*.VC.opendb
+
+# 素材（ライセンス上、再配布できないため）
+Images/
+Sounds/
+1 Tiles/
+2 Background/
+
+# ライブラリ本体（README に入手方法を書く）
+DxLib/
+
+# 個人のメモ
+Log.txt
