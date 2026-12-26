@@ -1,7 +1,5 @@
 # README
 
-# README
-
 # 2D Action Game
 
 ジャスト回避が気持ちいい、横スクロールの2Dアクションゲームです。
@@ -9,13 +7,7 @@
 
 ▶ プレイ動画： [https://drive.google.com/drive/folders/145MPTutvguzy-3AC9qfYctke8T2b2dWl?usp=drive_link](https://drive.google.com/drive/folders/145MPTutvguzy-3AC9qfYctke8T2b2dWl?usp=drive_link)
 
-スクリーンショット
-
-スクリーンショット
-
-![スクリーンショット](https://app.notion.com%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88_2026-12-26_170525.png)
-
-スクリーンショット
+![スクリーンショット](%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88_2026-12-26_170525.png)
 
 スクリーンショット
 
