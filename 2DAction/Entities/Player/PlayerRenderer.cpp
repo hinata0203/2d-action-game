@@ -58,7 +58,7 @@ void PlayerRenderer::UpdateAnimation(float deltaTime, PlayerState state, int com
 		m_animTimer = 0.0f;
 
 		//攻撃、ジャンプ、死亡、被ダメージは最後のフレームで停止させる
-		if (state == PlayerState::Attack || state == PlayerState::Jump || state == PlayerState::Dead || state == PlayerState::Damage)
+		if (state == PlayerState::Attack || state == PlayerState::Jump || state == PlayerState::Dead || state == PlayerState::Damage || state == PlayerState::Dodge)
 		{
 			if (m_animFrame < totalFrames - 1)
 			{

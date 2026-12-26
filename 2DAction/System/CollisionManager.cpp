@@ -87,13 +87,17 @@ void CollisionManager::Process(Player* player, std::vector<std::unique_ptr<Enemy
 			if (player->IsAttacking() && enemy->IsDamageable() && !player->HasHitEnemy(enemy))
 			{
 				Rect attackRect = player->GetAttackRect();
+
+				if (player->CheckJustDodge(&eRect))
+				{
+					if (camera) camera->RequestShake(JUST_DODGE_SHAKE_DURATION, JUST_DODGE_SHAKE_INTENSITY);
+				}
+
 				if (CheckAABB(attackRect, eRect))
 				{
-					int combo = player->GetComboIndex();
-					bool isFinisher = (combo == FINISHER_COMBO_STEP);
-					int damage = isFinisher ? FINISHER_DAMAGE : NORMAL_ATTACK_DAMAGE;
-
-					enemy->TakeDamage(damage, player->GetPosition().x);
+		
+					bool isFinisher = player->IsFinisherAttack();
+					enemy->TakeDamage(player->GetAttackDamage(), player->GetPosition().x);
 					player->AddHitEnemy(enemy);
 
 					//コンボごとのヒットストップ ＆ シェイク演出

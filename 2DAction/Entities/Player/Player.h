@@ -22,6 +22,8 @@ public:
 	bool CheckJustDodge(const Rect* enemyAttackRect);
 	void TakeDamage(int damage) override;
 	bool TakeDamage(int damage, float enemyX);
+	int GetAttackDamage() const;
+	bool IsFinisherAttack() const;
 
 	//コンポーネントとの連携
 	void AddHitEnemy(Enemy* enemy) { m_hitHistory.Add(enemy); }
@@ -71,6 +73,7 @@ private:
 	float m_dodgeTimer = 0.0f;
 	float m_invincibleTimer = 0.0f;
 	float m_knockbackTimer = 0.0f;
+	float m_dodgeCooldownTimer = 0.0f;
 	bool  m_isJustDodge = false;
 
 	//アニメーション

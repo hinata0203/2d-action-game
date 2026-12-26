@@ -36,12 +36,16 @@ namespace
 	constexpr float FINISHER_ATTACK_WIDTH = 48.0f;
 	constexpr float FINISHER_ATTACK_HEIGHT = 40.0f;
 
+	constexpr int NORMAL_ATTACK_DAMAGE = 10;
+	constexpr int FINISHER_ATTACK_DAMAGE = 25;
+
 	//回避・ジャスト回避設定
-	constexpr float DODGE_INPUT_WINDOW = 0.15f;
+	constexpr float DODGE_INPUT_WINDOW = 0.25f;
 	constexpr float JUST_DODGE_INVINCIBLE_TIME = 2.0f;
 	constexpr float JUST_DODGE_SPEED = 400.0f;
 	constexpr float JUST_DODGE_HITSTOP_DURATION = 0.25f;
 	constexpr float JUST_DODGE_HITSTOP_SCALE = 0.2f;
+	constexpr float DODGE_COOLDOWN = 0.5f;
 
 	//被ダメージ・ノックバック設定
 	constexpr float DAMAGE_INVINCIBLE_TIME = 1.0f;
@@ -122,6 +126,7 @@ void Player::Update(float deltaTime)
 	//現在の移動、攻撃状況に応じてプレイヤーの状態を決定する
 	if (m_knockbackTimer > 0.0f) ChangeState(PlayerState::Damage);
 	else if (m_isAttacking) ChangeState(PlayerState::Attack);
+	else if (m_dodgeTimer > 0.0f) ChangeState(PlayerState::Dodge);
 	else if (!m_isGrounded) ChangeState(PlayerState::Jump);
 	else if (std::abs(m_velocity.x) > MOVE_STATE_MIN_SPEED) ChangeState(PlayerState::Move);
 	else ChangeState(PlayerState::Idle);
@@ -148,7 +153,14 @@ void Player::Update(float deltaTime)
 //攻撃、回避、無敵時間などのタイマーを更新する
 void Player::UpdateTimers(float deltaTime)
 {
-	if (m_dodgeTimer > 0.0f) m_dodgeTimer -= deltaTime;
+	if (m_dodgeTimer > 0.0f)
+	{
+		m_dodgeTimer -= deltaTime;
+
+		if (m_dodgeTimer <= 0.0f) m_dodgeCooldownTimer = DODGE_COOLDOWN;
+	}
+
+	if (m_dodgeCooldownTimer > 0.0f) m_dodgeCooldownTimer -= deltaTime;
 
 	if (m_invincibleTimer > 0.0f)
 	{
@@ -199,7 +211,7 @@ void Player::UpdateTimers(float deltaTime)
 //プレイヤーの入力を受け取り、各アクションを実行する
 void Player::HandleInput()
 {
-	if (Input::IsTrigger(VK_SHIFT)) m_dodgeTimer = DODGE_INPUT_WINDOW;
+	if (Input::IsTrigger(VK_SHIFT) && m_dodgeCooldownTimer <= 0.0f && m_dodgeTimer <= 0.0f) m_dodgeTimer = DODGE_INPUT_WINDOW;
 	Attack();
 }
 
@@ -353,7 +365,7 @@ bool Player::CheckJustDodge(const Rect* enemyAttackRect)
 //コンボ段階に応じたプレイヤーの攻撃判定範囲を取得する
 Rect Player::GetAttackRect() const
 {
-	bool isFinisher = (m_comboIndex == MAX_COMBO_STEP);
+	bool isFinisher = IsFinisherAttack();
 	float attackWidth = isFinisher ? FINISHER_ATTACK_WIDTH : NORMAL_ATTACK_WIDTH;
 	float attackHeight = isFinisher ? FINISHER_ATTACK_HEIGHT : NORMAL_ATTACK_HEIGHT;
 
@@ -386,4 +398,16 @@ void Player::Kill()
 {
 	m_hp = 0;
 	m_isDead = true;
+}
+
+//3段目の攻撃中かどうか
+bool Player::IsFinisherAttack() const
+{
+	return m_comboIndex == MAX_COMBO_STEP;
+}
+
+//現在のコンボ段階に応じた攻撃力を返す
+int Player::GetAttackDamage() const
+{
+	return IsFinisherAttack() ? FINISHER_ATTACK_DAMAGE : NORMAL_ATTACK_DAMAGE;
 }

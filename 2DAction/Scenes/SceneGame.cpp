@@ -24,6 +24,8 @@ namespace
 	constexpr int PLAYER_ATTACK_3_FRAMES = 3;
 	constexpr int PLAYER_DAMAGE_FRAMES = 2;
 	constexpr int PLAYER_DEAD_FRAMES = 3;
+	constexpr int PLAYER_GUARD_FRAMES = 2;
+
 
 	constexpr int COMBO_STEP_1 = 1;
 	constexpr int COMBO_STEP_2 = 2;
@@ -106,6 +108,7 @@ void SceneGame::Initialize()
 	m_player->SetComboGraphHandle(COMBO_STEP_3, LoadAnim(TEXT("Images/Samurai/Attack_3.png"), PLAYER_ATTACK_3_FRAMES));
 	m_player->SetStateGraphHandles(PlayerState::Damage, LoadAnim(TEXT("Images/Samurai/Damage.png"), PLAYER_DAMAGE_FRAMES));
 	m_player->SetStateGraphHandles(PlayerState::Dead, LoadAnim(TEXT("Images/Samurai/Dead.png"), PLAYER_DEAD_FRAMES));
+	m_player->SetStateGraphHandles(PlayerState::Dodge, LoadAnim(TEXT("Images/Samurai/Shield.png"), PLAYER_GUARD_FRAMES));
 
 	//ステージを初期化し、タイルセットを読み込む
 	m_stage = std::make_unique<Stage>();
