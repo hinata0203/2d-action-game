@@ -176,12 +176,12 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="2DAction.cpp" />
+    <ClCompile Include="Entities\Character.cpp" />
     <ClCompile Include="Entities\Collision.cpp" />
     <ClCompile Include="Entities\Enemy\BossEnemy.cpp" />
     <ClCompile Include="Entities\Enemy\Enemy.cpp" />
     <ClCompile Include="Entities\Enemy\EnemyRenderer.cpp" />
     <ClCompile Include="Entities\Player\AfterImageManager.cpp" />
-    <ClCompile Include="Entities\Player\Character.cpp" />
     <ClCompile Include="Entities\Player\Player.cpp" />
     <ClCompile Include="Entities\Player\PlayerRenderer.cpp" />
     <ClCompile Include="Entities\Player\PlayerUI.cpp" />

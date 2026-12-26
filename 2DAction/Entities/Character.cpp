@@ -1,6 +1,10 @@
 #include "Character.h"
 #include <algorithm>
 
+namespace
+{
+	constexpr float MAX_FALL_SPEED = 700.0f;
+}
 void Character::Initialize()
 {
 	m_position = { 0.0f, 0.0f };
@@ -18,6 +22,7 @@ void Character::Update(float deltaTime)
 void Character::ApplyGravity(float deltaTime)
 {
 	m_velocity.y += m_gravity * deltaTime;
+	if (m_velocity.y > MAX_FALL_SPEED) m_velocity.y = MAX_FALL_SPEED;
 	m_position.y += m_velocity.y * deltaTime;
 }
 
@@ -32,63 +37,37 @@ Rect Character::GetCollisionRect() const
 	return rect;
 }
 
-//床や天井との衝突判定と押し戻し処理
+//床・天井の衝突結果に応じた速度の変更と接地状態の管理
 bool Character::ResolveGroundCollision(const Rect& ground)
 {
-	Rect myRect = GetCollisionRect();
+	GroundHitType hit = ::ResolveGroundCollision(
+		m_position.x, m_position.y, m_velocity.y,
+		m_halfWidth, m_halfHeight, ground
+	);
 
-	//矩形同士が重なっていなければ判定終了
-	if (myRect.right <= ground.left || myRect.left >= ground.right) return false;
-	if (myRect.bottom <= ground.top || myRect.top >= ground.bottom) return false;
-
-	//上辺と下辺へのめりこみ量を算出
-	float overlapTop = myRect.bottom - ground.top;
-	float overlapBottom = ground.bottom - myRect.top;
-
-	//壁の側面を歩いている際に床判定へ誤爆するのを防ぐための許容量
-	constexpr float TOLERANCE = 12.0f;
-
-	//落下中に床の上面にのめりこんだ場合:床の上に押し戻して接地状態にする
-	if (m_velocity.y >= 0.0f && overlapTop <= TOLERANCE)
+	if (hit == GroundHitType::Floor)
 	{
-		m_position.y = ground.top - m_halfHeight;
 		m_velocity.y = 0.0f;
 		m_isGrounded = true;
 		return true;
 	}
-	//上昇中に天井の下面に頭をぶつけた場合:天井の下に押し戻して上昇速度を止める
-	else if (m_velocity.y < 0.0f && overlapBottom <= TOLERANCE)
+	else if (hit == GroundHitType::Ceiling)
 	{
-		m_position.y = ground.bottom + m_halfHeight;
-		m_velocity.y = 0.0f;                       
+		m_velocity.y = 0.0f;
 		return true;
 	}
 
 	return false;
 }
 
-//左右の壁との衝突判定と押し戻し処理
+//壁の衝突結果に応じた水平速度のリセット
 bool Character::ResolveWallCollision(const Rect& wall)
 {
-	Rect myRect = GetCollisionRect();
-
-	if (!CheckAABB(myRect, wall)) return false;
-
-	//壁の左右面それぞれののめりこみ量を算出
-	float overlapLeft = myRect.right - wall.left;
-	float overlapRight = wall.right - myRect.left;
-
-	//めり込み量が浅いほうへ押し戻し、水平速度をリセット
-	if (overlapLeft < overlapRight)
+	if (::ResolveWallCollision(m_position.x, m_position.y, m_halfWidth, m_halfHeight, wall))
 	{
-		m_position.x = wall.left - m_halfWidth;
 		m_velocity.x = 0.0f;
-	}
-	else
-	{
-		m_position.x = wall.right + m_halfWidth;
-		m_velocity.x = 0.0f;
+		return true;
 	}
 
-	return true;
+	return false;
 }
